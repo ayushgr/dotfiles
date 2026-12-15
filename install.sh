@@ -82,6 +82,7 @@ if ! command -v herdr-core &>/dev/null; then
 fi
 # Herdr -> Settings -> select the Dotfiles theme
 # Herdr -> ctrl-shift-l until the dotfiles layout shows (first launch picks main)
+# OpenCode -> set theme.name to "dotfiles" in ~/.config/opencode/cli.json (or select Dotfiles in settings)
 
 #####################################################################
 # Consider new Tools

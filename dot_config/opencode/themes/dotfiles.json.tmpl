@@ -1,0 +1,231 @@
+{{- $t := index .themes .theme -}}
+{{- $dark := eq $t.appearance "dark" -}}
+{{- $extreme := "#000000" -}}
+{{- if $dark }}{{- $extreme = "#ffffff" -}}{{- end -}}
+{{- $accentHue := "green" -}}
+{{- if eq $t.accent $t.orange -}}{{- $accentHue = "orange" -}}
+{{- else if eq $t.accent $t.blue -}}{{- $accentHue = "blue" -}}
+{{- else if eq $t.accent $t.purple -}}{{- $accentHue = "purple" -}}
+{{- else if eq $t.accent $t.cyan -}}{{- $accentHue = "cyan" -}}
+{{- else if eq $t.accent $t.red -}}{{- $accentHue = "red" -}}
+{{- else if eq $t.accent $t.yellow -}}{{- $accentHue = "yellow" -}}
+{{- end -}}
+{{- define "mix" -}}
+{{- $a := trimPrefix "#" .a -}}
+{{- $b := trimPrefix "#" .b -}}
+{{- $p := int .p -}}
+{{- $q := sub 100 $p -}}
+{{- $r := div (add (mul (int (printf "0x%s" (substr 0 2 $a))) $q) (mul (int (printf "0x%s" (substr 0 2 $b))) $p)) 100 -}}
+{{- $g := div (add (mul (int (printf "0x%s" (substr 2 4 $a))) $q) (mul (int (printf "0x%s" (substr 2 4 $b))) $p)) 100 -}}
+{{- $bl := div (add (mul (int (printf "0x%s" (substr 4 6 $a))) $q) (mul (int (printf "0x%s" (substr 4 6 $b))) $p)) 100 -}}
+{{- printf "#%02x%02x%02x" $r $g $bl -}}
+{{- end -}}
+{{- define "scale" -}}
+{{- $c := trimPrefix "#" .c -}}
+    "100": "{{ template "mix" (dict "a" .c "b" .tx "p" 45) }}",
+    "200": "{{ template "mix" (dict "a" .c "b" .tx "p" 32) }}",
+    "300": "{{ template "mix" (dict "a" .c "b" .tx "p" 20) }}",
+    "400": "{{ template "mix" (dict "a" .c "b" .tx "p" 9) }}",
+    "500": "#{{ $c }}",
+    "600": "{{ template "mix" (dict "a" .c "b" .bg "p" 12) }}",
+    "700": "{{ template "mix" (dict "a" .c "b" .bg "p" 26) }}",
+    "800": "{{ template "mix" (dict "a" .c "b" .bg "p" 42) }}",
+    "900": "{{ template "mix" (dict "a" .c "b" .bg "p" 58) }}"
+{{- end -}}
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "base": {
+    "categorical": ["accent", "purple", "green", "cyan", "yellow", "blue", "red"],
+    "text": {
+      "base": "{{ $t.tx }}",
+      "muted": "{{ $t.tx_2 }}",
+      "faint": "{{ $t.tx_3 }}",
+      "selection": "{{ $t.tx }}",
+      "action": {
+        "primary": {
+          "base": "{{ $t.tx }}",
+          "$hovered": "{{ $t.tx }}",
+          "$focused": "{{ $t.tx }}",
+          "$pressed": "{{ $t.tx }}",
+          "$selected": "{{ $t.accent }}",
+          "$disabled": "{{ $t.tx_3 }}"
+        },
+        "secondary": {
+          "base": "{{ $t.tx_2 }}",
+          "$hovered": "{{ $t.tx }}",
+          "$focused": "{{ $t.tx }}",
+          "$pressed": "{{ $t.tx }}",
+          "$selected": "{{ $t.accent }}",
+          "$disabled": "{{ $t.tx_3 }}"
+        },
+        "destructive": {
+          "base": "{{ $t.red }}",
+          "$hovered": "{{ $t.red_2 }}",
+          "$focused": "{{ $t.red_2 }}",
+          "$pressed": "{{ $t.red }}",
+          "$selected": "{{ $t.red_2 }}",
+          "$disabled": "{{ $t.tx_3 }}"
+        }
+      },
+      "formfield": {
+        "base": "{{ $t.tx }}",
+        "$hovered": "{{ $t.accent }}",
+        "$focused": "{{ $t.accent }}",
+        "$pressed": "{{ $t.accent }}",
+        "$selected": "{{ $t.accent }}",
+        "$disabled": "{{ $t.tx_3 }}"
+      },
+      "feedback": {
+        "error": { "base": "{{ $t.red }}", "muted": "{{ $t.red_2 }}" },
+        "warning": { "base": "{{ $t.yellow }}", "muted": "{{ $t.yellow_2 }}" },
+        "success": { "base": "{{ $t.green }}", "muted": "{{ $t.green_2 }}" },
+        "info": { "base": "{{ $t.cyan }}", "muted": "{{ $t.cyan_2 }}" }
+      }
+    },
+    "background": {
+      "base": "{{ $t.bg }}",
+      "selection": "{{ $t.ui_3 }}",
+      "raised": {
+        "base": "{{ $t.bg_2 }}",
+        "high": "{{ $t.ui }}",
+        "max": "{{ $t.ui_2 }}"
+      },
+      "action": {
+        "primary": {
+          "base": "transparent",
+          "$hovered": "{{ $t.ui }}",
+          "$focused": "{{ $t.ui_2 }}",
+          "$pressed": "{{ $t.ui_2 }}",
+          "$selected": "transparent",
+          "$disabled": "transparent"
+        },
+        "secondary": {
+          "base": "transparent",
+          "$hovered": "{{ $t.ui }}",
+          "$focused": "{{ $t.ui_2 }}",
+          "$pressed": "{{ $t.ui_2 }}",
+          "$selected": "transparent",
+          "$disabled": "transparent"
+        },
+        "destructive": {
+          "base": "{{ $t.red }}",
+          "$hovered": "{{ $t.red_2 }}",
+          "$focused": "{{ $t.red_2 }}",
+          "$pressed": "{{ $t.red }}",
+          "$selected": "{{ $t.red_2 }}",
+          "$disabled": "{{ $t.ui }}"
+        }
+      },
+      "formfield": {
+        "base": "{{ $t.bg }}",
+        "$hovered": "{{ $t.bg_2 }}",
+        "$focused": "{{ $t.ui }}",
+        "$pressed": "{{ $t.ui }}",
+        "$selected": "{{ $t.ui_2 }}",
+        "$disabled": "{{ $t.bg_2 }}"
+      },
+      "feedback": {
+        "error": { "base": "{{ $t.red }}" },
+        "warning": { "base": "{{ $t.yellow }}" },
+        "success": { "base": "{{ $t.green }}" },
+        "info": { "base": "{{ $t.cyan }}" }
+      }
+    },
+    "border": { "base": "{{ $t.ui }}" },
+    "scrollbar": { "base": "{{ $t.ui_2 }}" },
+    "diff": {
+      "text": {
+        "added": "{{ $t.green }}",
+        "removed": "{{ $t.red }}",
+        "context": "{{ $t.tx_2 }}",
+        "hunkHeader": "{{ $t.accent }}"
+      },
+      "background": {
+        "added": "$hue.green.900",
+        "removed": "$hue.red.900",
+        "context": "{{ $t.bg_2 }}"
+      },
+      "highlight": {
+        "added": "$hue.green.300",
+        "removed": "$hue.red.300"
+      },
+      "lineNumber": {
+        "text": "{{ $t.tx_3 }}",
+        "background": {
+          "added": "$hue.green.900",
+          "removed": "$hue.red.900"
+        }
+      }
+    },
+    "find": {
+      "text": { "current": "{{ $t.tx }}" },
+      "background": { "match": "$hue.yellow.800", "current": "$hue.accent.700" }
+    },
+    "syntax": {
+      "comment": "{{ $t.tx_3 }}",
+      "keyword": "{{ $t.red }}",
+      "function": "{{ $t.blue }}",
+      "variable": "{{ $t.tx }}",
+      "string": "{{ $t.green }}",
+      "number": "{{ $t.orange }}",
+      "type": "{{ $t.yellow }}",
+      "operator": "{{ $t.purple }}",
+      "punctuation": "{{ $t.tx_2 }}"
+    },
+    "markdown": {
+      "text": "{{ $t.tx }}",
+      "heading": "{{ $t.accent }}",
+      "link": "{{ $t.blue }}",
+      "linkText": "{{ $t.cyan }}",
+      "code": "{{ $t.green }}",
+      "blockQuote": "{{ $t.tx_2 }}",
+      "emphasis": "{{ $t.yellow }}",
+      "strong": "{{ $t.orange }}",
+      "horizontalRule": "{{ $t.ui_3 }}",
+      "listItem": "{{ $t.accent }}",
+      "listEnumeration": "{{ $t.cyan }}",
+      "image": "{{ $t.blue }}",
+      "imageText": "{{ $t.cyan }}",
+      "codeBlock": "{{ $t.tx }}"
+    }
+  },
+  "{{ if $dark }}dark{{ else }}light{{ end }}": {
+    "hue": {
+      "gray": {
+        "100": "{{ template "mix" (dict "a" $t.tx "b" $extreme "p" 25) }}",
+        "200": "{{ $t.tx }}",
+        "300": "{{ template "mix" (dict "a" $t.tx "b" $t.tx_2 "p" 50) }}",
+        "400": "{{ $t.tx_2 }}",
+        "500": "{{ $t.tx_3 }}",
+        "600": "{{ $t.ui_3 }}",
+        "700": "{{ $t.ui }}",
+        "800": "{{ $t.bg_2 }}",
+        "900": "{{ $t.bg }}"
+      },
+      "red": {
+{{ template "scale" (dict "c" $t.red "tx" $t.tx "bg" $t.bg) }}
+      },
+      "orange": {
+{{ template "scale" (dict "c" $t.orange "tx" $t.tx "bg" $t.bg) }}
+      },
+      "yellow": {
+{{ template "scale" (dict "c" $t.yellow "tx" $t.tx "bg" $t.bg) }}
+      },
+      "green": {
+{{ template "scale" (dict "c" $t.green "tx" $t.tx "bg" $t.bg) }}
+      },
+      "cyan": {
+{{ template "scale" (dict "c" $t.cyan "tx" $t.tx "bg" $t.bg) }}
+      },
+      "blue": {
+{{ template "scale" (dict "c" $t.blue "tx" $t.tx "bg" $t.bg) }}
+      },
+      "purple": {
+{{ template "scale" (dict "c" $t.purple "tx" $t.tx "bg" $t.bg) }}
+      },
+      "accent": "$hue.{{ $accentHue }}",
+      "interactive": "$hue.{{ $accentHue }}",
+      "neutral": "$hue.gray"
+    }
+  }
+}

@@ -31,13 +31,17 @@ cat > "$(chezmoi source-path)/.chezmoidata/theme_local.toml" <<TOML
 theme = "$name"
 TOML
 
+# OpenCode only reads custom themes from this directory, which starts absent.
+mkdir -p ~/.config/opencode/themes
+
 chezmoi apply --error-on-conflict \
   ~/.config/ghostty/themes/current \
   ~/.config/herdr-app/themes/dotfiles.json \
   ~/.config/zed/themes/dotfiles.json \
   ~/.claude/themes/dotfiles.json \
   ~/.codex/themes/dotfiles.tmTheme \
-  ~/.gemini/antigravity-cli/theme-accent
+  ~/.gemini/antigravity-cli/theme-accent \
+  ~/.config/opencode/themes/dotfiles.json
 
 # Ghostty reloads its config on SIGUSR2; Zed, Claude Code and the Herdr app
 # watch their themes directories.
