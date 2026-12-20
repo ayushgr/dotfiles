@@ -1,14 +1,18 @@
 # Antigravity CLI (`agy`)
 
-Only the status line script and accent color file are tracked here; `~/.gemini/antigravity-cli/settings.json` is mutated interactively by `/config` and `/statusline` and is left per-device.
+The status line script and native Dotfiles theme are tracked here. `~/.gemini/antigravity-cli/settings.json` is mutated interactively by `/config` and `/statusline` and is left per-device.
 
-## Theme accent
+## Theme
 
-`agy`'s `Terminal` color scheme uses ANSI blue (slots 4 and 12) for its main UI chrome. `theme-accent.tmpl` writes the active chezmoi theme's `accent` hex to `~/.gemini/antigravity-cli/theme-accent` (updated by `theme.sh`), and the `agy()` wrapper in `.zshrc` temporarily remaps slots 4 and 12 via OSC 4 while `agy` is running and resets them on exit via OSC 104.
+Antigravity CLI 1.6.1+ supports native custom themes. `themes/dotfiles.json.tmpl` generates UI and syntax colors from the active chezmoi palette. `theme.sh` updates the installed theme, and agy reloads UI colors automatically. Restart agy to refresh fenced Markdown syntax highlighting.
+
+AGY 1.6.1 uses its built-in blue color for Markdown headings (xterm palette slot 39).
 
 ## Setup (once per device)
 
 Inside `agy`:
 
 - Status line: `/statusline ~/.gemini/antigravity-cli/statusline.sh`
-- Theme: `/config` → Color Scheme → `Terminal` (follows Ghostty's ANSI palette)
+- Theme: `/theme Dotfiles`
+
+Devices migrating from the old ANSI remapping wrapper can delete `~/.gemini/antigravity-cli/theme-accent` and start a new shell.

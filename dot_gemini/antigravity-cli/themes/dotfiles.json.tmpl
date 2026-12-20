@@ -1,0 +1,40 @@
+{{- $t := index .themes .theme -}}
+{
+  "name": "Dotfiles",
+  "base": "{{ $t.appearance }}",
+  "paintScreen": false,
+  "colors": {
+    "bg": "{{ $t.bg }}",
+    "fg": "{{ $t.tx }}",
+    "accent": "{{ $t.accent }}",
+    "border": "{{ $t.ui }}",
+    "userFg": "{{ $t.accent }}",
+    "agentFg": "{{ $t.green }}",
+    "addFg": "{{ $t.green }}",
+    "removeFg": "{{ $t.red }}",
+    "lineNumFg": "{{ $t.tx_3 }}",
+    "toolFg": "{{ $t.accent }}",
+    "taskFg": "{{ $t.accent }}",
+    "errorFg": "{{ $t.red }}",
+    "warningFg": "{{ $t.yellow }}",
+    "linkFg": "{{ $t.blue }}",
+    "mutedFg": "{{ $t.tx_2 }}",
+    "dimFg": "{{ $t.tx_3 }}",
+    "hoverBg": "{{ $t.ui }}"
+  },
+  "code": {
+    "keyword": "{{ $t.red }}",
+    "string": "{{ $t.green }}",
+    "comment": "{{ $t.tx_3 }}",
+    "number": "{{ $t.orange }}",
+    "type": "{{ $t.yellow }}",
+    "func": "{{ $t.blue }}",
+    "atom": "{{ $t.orange }}",
+    "variable": "{{ $t.tx }}",
+    "builtin": "{{ $t.cyan }}",
+    "operator": "{{ $t.purple }}",
+    "meta": "{{ $t.purple }}",
+    "property": "{{ $t.blue }}",
+    "tag": "{{ $t.red }}"
+  }
+}
